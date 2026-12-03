@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Unna 💗</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600&display=swap">
+<style>
+:root{--bg1:#ffe3ee;--bg2:#ffc2d8;--ink:#b01e5a;--soft:#7a2a4a;--card:#fff8f2;--btn:#d6336c;--btnink:#fff;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3a1226;--bg2:#5a1b3b;--ink:#ff8fb8;--soft:#ffd3e3;--card:#4a2036;--btn:#ff6fa3;--btnink:#2a0a18}}
+:root[data-theme="dark"]{--bg1:#3a1226;--bg2:#5a1b3b;--ink:#ff8fb8;--soft:#ffd3e3;--card:#4a2036;--btn:#ff6fa3;--btnink:#2a0a18}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:Poppins,system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--soft)}
+.scr{position:absolute;inset:0;padding:max(24px,env(safe-area-inset-top,0px)) 20px 24px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.scr.on{display:flex;animation:fi .6s}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Dancing Script',cursive,serif;color:var(--ink);font-weight:700}
+h1{font-size:46px;line-height:1.1}h2{font-size:34px}
+.big{font-size:90px}
+.btn{border:0;border-radius:30px;background:var(--btn);color:var(--btnink);font:600 16px Poppins,sans-serif;padding:14px 30px;cursor:pointer;box-shadow:0 6px 18px #d6336c44}
+.sub{font-size:15px;opacity:.85}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.h{position:absolute;bottom:-30px;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+/* balloons */
+#bal{position:relative;width:100%;flex:1;max-height:420px}
+.b{position:absolute;font-size:78px;background:none;border:0;cursor:pointer;animation:fl 3s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-16px)}}
+.b.pop{animation:pop .35s forwards}
+@keyframes pop{to{transform:scale(2);opacity:0}}
+.sl{position:absolute;width:0;height:0}
+.sl .b{margin-left:-39px}
+.w{position:absolute;left:0;top:14px;transform:translateX(-50%) scale(.5);white-space:nowrap;font:700 38px 'Dancing Script',cursive,serif;color:var(--ink);opacity:0;transition:.5s .15s}
+.w.on{opacity:1;transform:translateX(-50%) scale(1)}
+/* candle */
+.cake{position:relative;font-size:130px;line-height:1}
+.flame{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:44px;animation:fk .25s infinite alternate}
+@keyframes fk{to{transform:translateX(-50%) scale(1.12) rotate(4deg)}}
+.flame.off{display:none}
+/* bouquet */
+#bq{position:relative;width:100%;max-width:340px;height:320px}
+.bub{position:absolute;background:#fff;color:#8a2a52;border-radius:16px;padding:8px 14px;font-size:14px;box-shadow:0 4px 14px #0002;opacity:0;transition:.5s;transform:scale(.6)}
+.bub.on{opacity:1;transform:none}
+/* photos */
+#rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:8px 6vw}
+.pc{flex:0 0 78%;scroll-snap-align:center;background:#fff;border-radius:12px;padding:12px 12px 16px;box-shadow:0 8px 22px #0003;color:#b01e5a}
+.pc .ph{height:300px;border-radius:8px;background:#ffe3ee center/cover;display:flex;align-items:center;justify-content:center;color:#b01e5a;font-size:14px;cursor:pointer}
+.pc p{font:700 24px 'Dancing Script',cursive;margin-top:10px}
+/* letter */
+#env{font-size:120px;cursor:pointer;animation:fl 1.5s ease-in-out infinite alternate}
+#let{display:none;background:var(--card);border-radius:14px;padding:20px;text-align:left;width:100%;max-width:380px;max-height:68vh;overflow:auto;box-shadow:0 8px 24px #0003;font:600 22px 'Dancing Script',cursive;line-height:1.45;color:var(--soft);white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<section class="scr on" id="s0">
+  <div class="big">🎂</div>
+  <h1>Happy Birthday,<br>Unna!</h1>
+  <p class="sub">8th January · Turning 18 💗</p>
+  <p class="sub">I made something just for you…</p>
+  <button class="btn" onclick="go(1)">Open your surprise</button>
+</section>
+
+<section class="scr" id="s1">
+  <h2>Pop all 4 balloons 🎈</h2>
+  <div id="bal"></div>
+</section>
+
+<section class="scr" id="s2">
+  <h2>Make a wish, Unna ✨</h2>
+  <div class="cake"><span class="flame" id="fl">🔥</span>🎂</div>
+  <p class="sub" id="cm">Blow into the mic to blow the candle</p>
+  <button class="btn" id="mic" onclick="startMic()">🎤 Blow into the mic</button>
+  <button class="btn" style="background:none;color:var(--ink);box-shadow:none;font-size:14px" onclick="blow()">or tap to blow it out</button>
+</section>
+
+<section class="scr" id="s3">
+  <h2>Your Rose Bouquet 🌹</h2>
+  <p class="sub">Tap the bouquet</p>
+  <div id="bq"><div id="bqe" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:170px;cursor:pointer" onclick="bub()">💐</div></div>
+  <button class="btn" id="n3" style="display:none" onclick="go(4)">Next 💗</button>
+</section>
+
+<section class="scr" id="s4">
+  <h2>Some Sweet Moments</h2>
+  <p class="sub">Swipe the cards · tap a photo box to add yours</p>
+  <div id="rail"></div>
+  <button class="btn" onclick="go(5)">Next 💗</button>
+</section>
+
+<section class="scr" id="s5">
+  <h2>A Message From My Heart</h2>
+  <div id="env" onclick="openL()">💌</div>
+  <p class="sub" id="tap">Tap the envelope</p>
+  <div id="let"></div>
+  <button class="btn" id="rp" style="display:none" onclick="go(0)">Replay 💗</button>
+</section>
+
+<script>
+var cur=0;
+function go(n){document.querySelectorAll('.scr').forEach(function(s,i){s.classList.toggle('on',i===n)});cur=n;if(n===1)initB();if(n===0||n===3||n===4||n===5)rst(n);hearts(14)}
+function hearts(n){var h=document.getElementById('hearts');for(var i=0;i<n;i++){var e=document.createElement('span');e.className='h';e.textContent=['💗','💖','🌸','✨','💕'][i%5];e.style.left=Math.random()*100+'%';e.style.fontSize=(16+Math.random()*22)+'px';e.style.animationDuration=(3+Math.random()*3)+'s';e.style.animationDelay=(Math.random()*.8)+'s';h.appendChild(e);setTimeout(function(x){x.remove()},7500,e)}}
+/* balloons */
+var words=['You','are','my','everything 💗'],popped=0;
+function initB(){popped=0;var b=document.getElementById('bal');b.innerHTML='';var pos=[[28,20],[72,60],[28,200],[72,240]];
+ words.forEach(function(w,i){var s=document.createElement('div');s.className='sl';s.style.left=pos[i][0]+'%';s.style.top=pos[i][1]+'px';var t=document.createElement('span');t.className='w';t.textContent=w;var e=document.createElement('button');e.className='b';e.textContent='🎈';e.style.animationDelay=(i*.4)+'s';
+  e.onclick=function(){if(e.classList.contains('pop'))return;e.classList.add('pop');t.classList.add('on');popped++;hearts(5);if(popped===4)setTimeout(function(){go(2)},2800)};s.appendChild(t);s.appendChild(e);b.appendChild(s)})}
+/* candle */
+var micOn=false,ctx;
+function blow(){var f=document.getElementById('fl');if(f.classList.contains('off'))return;f.classList.add('off');document.getElementById('cm').textContent='Happy 18th Birthday, Unna! 🎉';hearts(30);setTimeout(function(){go(3)},2600)}
+function startMic(){if(micOn)return;navigator.mediaDevices&&navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){micOn=true;ctx=new (window.AudioContext||window.webkitAudioContext)();var a=ctx.createAnalyser();a.fftSize=256;ctx.createMediaStreamSource(s).connect(a);var d=new Uint8Array(a.frequencyBinCount);document.getElementById('cm').textContent='Now blow! 💨';(function t(){a.getByteFrequencyData(d);var v=0;for(var i=0;i<d.length;i++)v+=d[i];if(v/d.length>60){s.getTracks().forEach(function(k){k.stop()});blow();return}if(cur===2)requestAnimationFrame(t)})()}).catch(function(){document.getElementById('cm').textContent='Mic not available — just tap below 💗'})}
+/* bouquet */
+var msgs=[['Forever yours 💗',4,6],['You make my world beautiful',50,0],['You are my sunshine ☀️',2,52],['Happy Birthday Unna 💖',52,56]],bi=0;
+function bub(){if(bi>=4)return;var m=msgs[bi++],e=document.createElement('div');e.className='bub';e.textContent=m[0];e.style.left=m[1]+'%';e.style.top=m[2]+'%';document.getElementById('bq').appendChild(e);setTimeout(function(){e.classList.add('on')},30);hearts(6);if(bi===4)document.getElementById('n3').style.display='block'}
+/* photos */
+var caps=['Happy birthdayyyy 🎂','Make a wish, my love 💗','18 and gorgeous ✨'];
+(function(){var r=document.getElementById('rail');caps.forEach(function(c){var d=document.createElement('div');d.className='pc';d.innerHTML='<div class="ph">📷 Tap to add photo</div><p>'+c+'</p><input type="file" accept="image/*" hidden>';var ph=d.querySelector('.ph'),inp=d.querySelector('input');ph.onclick=function(){inp.click()};inp.onchange=function(){var f=inp.files[0];if(!f)return;var u=new FileReader();u.onload=function(){ph.style.backgroundImage='url('+u.result+')';ph.textContent=''};u.readAsDataURL(f)};r.appendChild(d)})})();
+/* letter */
+var L='Dear Unna,\n\nHappy 18th Birthday, my love! 🎂\n\nYou walked into my life and made everything softer, brighter and so much happier. Every moment with you feels special.\n\nToday you turn 18 — a brand-new chapter — and I can’t wait to be right beside you for every page of it.\n\nI wish you endless smiles, dreams that all come true, and all the love you deserve (I’ll keep trying to give you most of it 😉).\n\n8th January is my favourite day, because it gave me you.\n\nAlways yours,\n💗',tm;
+function openL(){document.getElementById('env').style.display='none';document.getElementById('tap').style.display='none';var l=document.getElementById('let');l.style.display='block';l.textContent='';var i=0;clearInterval(tm);tm=setInterval(function(){l.textContent=L.slice(0,++i);l.scrollTop=l.scrollHeight;if(i>=L.length){clearInterval(tm);document.getElementById('rp').style.display='block';hearts(30)}},45)}
+function rst(n){if(n===0||n===1){document.getElementById('fl').classList.remove('off');document.getElementById('cm').textContent='Blow into the mic to blow the candle';micOn=false;bi=0;document.querySelectorAll('.bub').forEach(function(x){x.remove()});document.getElementById('n3').style.display='none'}
+ if(n===0||n===5){clearInterval(tm);document.getElementById('env').style.display='';document.getElementById('tap').style.display='';document.getElementById('let').style.display='none';document.getElementById('rp').style.display='none'}}
+</script>
+</body>
+</html>
